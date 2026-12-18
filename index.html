@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>사내 휴가관리 시스템</title>
+<meta name="claude:search" content="사내 연차, 시차, 대체휴가를 신청하고 팀장이 승인하는 휴가관리 웹앱 프로토타입입니다. 로그인 후 대시보드, 신청, 승인, 달력, 직원 현황판, 변경 이력을 직접 눌러볼 수 있습니다. 네이비와 라이트 블루 톤의 업무용 화면이며 휴가 신청 관리 시스템과 비슷합니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f6fb;--sf:#fff;--tx:#14213d;--mu:#5b6b85;--bd:#d9e2f0;--nv:#12305f;--nv2:#1d4a8a;--lb:#e6f0fc;--ok:#1a7f4b;--okb:#e1f5ea;--wr:#a35b00;--wrb:#fff1d9;--er:#b3261e;--erb:#fde8e6;--gy:#6b7686;--gyb:#eceff4}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1626;--sf:#16223a;--tx:#e8eefb;--mu:#9fb0cf;--bd:#2a3a5c;--nv:#7fb0f5;--nv2:#a8c9fa;--lb:#1e3254;--ok:#6fdc9f;--okb:#17372a;--wr:#f2be6b;--wrb:#3b2c12;--er:#ff9a92;--erb:#40201e;--gy:#aab4c4;--gyb:#232f45}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1626;--sf:#16223a;--tx:#e8eefb;--mu:#9fb0cf;--bd:#2a3a5c;--nv:#7fb0f5;--nv2:#a8c9fa;--lb:#1e3254;--ok:#6fdc9f;--okb:#17372a;--wr:#f2be6b;--wrb:#3b2c12;--er:#ff9a92;--erb:#40201e;--gy:#aab4c4;--gyb:#232f45}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:flex;min-height:100vh}
+nav{width:220px;background:var(--nv);color:#fff;padding:18px 12px;flex-shrink:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav{background:#0a1220}}
+nav h1{font-size:16px;margin:0 8px 4px}nav .u{font-size:12px;opacity:.8;margin:0 8px 16px}
+nav a{display:block;padding:9px 12px;border-radius:6px;color:#dce8fb;cursor:pointer;font-size:14px}
+nav a:hover{background:rgba(255,255,255,.1)}nav a.on{background:#fff;color:#12305f;font-weight:700}
+nav .lo{margin-top:16px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:6px;padding:7px 12px;width:100%;cursor:pointer}
+main{flex:1;padding:24px;min-width:0;max-width:1100px}
+h2{margin:0 0 4px;font-size:22px;color:var(--nv)}.sub{color:var(--mu);margin:0 0 18px;font-size:14px}
+h3{font-size:16px;margin:22px 0 8px;color:var(--nv)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:8px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:14px 16px}
+.k{background:var(--sf);border:1px solid var(--bd);border-left:4px solid var(--nv2);border-radius:8px;padding:12px 14px}
+.k small{color:var(--mu);display:block;font-size:12.5px}.k b{font-size:26px;color:var(--nv)}.k.w{border-left-color:#d98a00}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:10px}
+label>input,label>select,label>textarea{display:block;margin-top:4px;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--sf);min-width:160px}
+textarea{width:100%;min-height:70px}
+.btn{background:var(--nv2);color:#fff;border:0;border-radius:6px;padding:8px 16px;cursor:pointer;font-weight:600}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0e1626}}
+.btn.s{padding:4px 10px;font-size:13px}.btn.o{background:var(--sf);color:var(--nv);border:1px solid var(--nv2)}.btn.d{background:var(--er);color:#fff}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--bd);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{background:var(--lb);color:var(--nv);font-weight:700}tr:last-child td{border-bottom:0}
+.b{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12.5px;font-weight:600}
+.b.승인{background:var(--okb);color:var(--ok)}.b.대기{background:var(--wrb);color:var(--wr)}.b.반려{background:var(--erb);color:var(--er)}.b.취소{background:var(--gyb);color:var(--gy)}
+.note{background:var(--lb);border-radius:6px;padding:9px 12px;font-size:13.5px;margin:8px 0 14px}.err{color:var(--er);font-size:13.5px;min-height:20px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.cal>div{background:var(--sf);min-height:86px;padding:4px;font-size:12px;min-width:0}.cal .h{min-height:0;text-align:center;background:var(--lb);color:var(--nv);font-weight:700;padding:6px}
+.cal .d{cursor:pointer}.cal .d.sel{outline:2px solid var(--nv2);outline-offset:-2px}.cal .d.x{background:var(--bg);color:var(--mu)}.cal .d.hol{color:var(--er)}
+.ch{display:block;margin-top:2px;padding:1px 4px;border-radius:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}
+.ch.연차{background:var(--lb);color:var(--nv)}.ch.시차{background:var(--wrb);color:var(--wr)}.ch.대체{background:var(--okb);color:var(--ok)}
+.login{max-width:420px;margin:8vh auto;padding:0 16px}.login .card{padding:24px}
+.who{display:flex;justify-content:space-between;width:100%;margin-top:8px;padding:10px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);cursor:pointer;text-align:left}
+.who:hover{border-color:var(--nv2)}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--nv);color:#fff;padding:10px 18px;border-radius:8px;display:none;z-index:9;max-width:90vw}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #toast{color:#0e1626}}
+@media(max-width:760px){.app{flex-direction:column}nav{width:100%;padding:10px;display:flex;gap:4px;overflow-x:auto;align-items:center}nav h1,nav .u{display:none}nav a{white-space:nowrap}nav .lo{width:auto;margin:0;white-space:nowrap}main{padding:16px}.cal>div{min-height:64px}.ch{font-size:10.5px}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),V=s=>$('#'+s)?.value??'';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TODAY=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date()),HOL=['2026-01-01','2026-02-16','2026-02-17','2026-02-18','2026-03-02','2026-05-05','2026-05-25','2026-06-03','2026-08-17','2026-09-24','2026-09-25','2026-10-05','2026-10-09','2026-12-25'];
+const D=s=>new Date(s+'T00:00:00'),p2=n=>String(n).padStart(2,'0'),F=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const wd=(a,b)=>{let n=0;for(let d=D(a);d<=D(b);d.setDate(d.getDate()+1)){const k=d.getDay();if(k&&k<6&&!HOL.includes(F(d)))n++}return n};
+const emps=[{id:1,name:'김팀장',role:'admin',g:{2025:15,2026:15}},{id:2,name:'이서연',role:'staff',g:{2025:15,2026:15}},{id:3,name:'박민준',role:'staff',g:{2026:15}},{id:4,name:'최지우',role:'staff',g:{2026:12}},{id:5,name:'정하윤',role:'staff',g:{2026:15}},{id:6,name:'강도윤',role:'staff',g:{2026:15}},{id:7,name:'윤서아',role:'staff',g:{2026:15}},{id:8,name:'임주원',role:'staff',g:{2026:15}},{id:9,name:'조예린',role:'staff',g:{2026:15}}];
+emps.forEach(e=>e.pw=e.role=='admin'?'1234':'0000');
+let nid=100;const YRS=[0,1].map(i=>String(+TODAY.slice(0,4)-i));let last=null,ready=false;const wh=[];
+const snapS=()=>JSON.stringify({emps,reqs,comp,wh,logs:logs.slice(0,500),nid});
+function apply(s){const d=JSON.parse(s);[['emps',emps],['reqs',reqs],['comp',comp],['wh',wh],['logs',logs]].forEach(([k,a])=>{a.length=0;a.push(...(d[k]||[]))});nid=d.nid;if(S.user)S.user=emps.find(e=>e.id==S.user.id)||null;last=snapS();ready=true;if(!S.user||!['leave','hour','comp','compadm'].includes(S.page))R0()}
+function R(){R0();if(ready){const s=snapS();if(s!==last){last=s;window.__save&&window.__save(s)}}}
+const reqs=[
+{id:1,emp:2,type:'연차',start:'2026-03-10',end:'2026-03-11',days:2,deduct:2,reason:'개인 사유',status:'승인',created:'2026-03-02'},
+{id:2,emp:2,type:'연차',start:'2026-12-14',end:'2026-12-16',days:3,deduct:null,reason:'가족 여행',status:'대기',created:'2026-12-08'},
+{id:3,emp:3,type:'시차',start:'2026-12-11',end:'2026-12-11',days:0,hours:2,t1:'14:00',t2:'16:00',reason:'병원 진료',status:'대기',created:'2026-12-08'},
+{id:4,emp:3,type:'연차',start:'2026-07-20',end:'2026-07-24',days:5,deduct:5,reason:'여름휴가',status:'승인',created:'2026-07-01'},
+{id:5,emp:4,type:'대체',start:'2026-12-18',end:'2026-12-18',days:.5,reason:'개인 용무',status:'대기',created:'2026-12-09'},
+{id:6,emp:2,type:'대체',start:'2026-12-01',end:'2026-12-01',days:.5,reason:'개인 용무',status:'승인',created:'2026-11-25'},
+{id:7,emp:5,type:'연차',start:'2026-12-10',end:'2026-12-10',days:1,deduct:null,reason:'종일 휴가',status:'대기',created:'2026-12-09'},
+{id:8,emp:1,type:'연차',start:'2026-08-03',end:'2026-08-05',days:3,deduct:3,reason:'개인 사유',status:'승인',created:'2026-07-20'},
+{id:9,emp:2,type:'연차',start:'2025-08-11',end:'2025-08-12',days:2,deduct:2,reason:'개인 사유',status:'승인',created:'2025-08-01'},
+{id:10,emp:4,type:'시차',start:'2026-12-08',end:'2026-12-08',days:0,hours:3,t1:'09:00',t2:'12:00',reason:'개인 용무',status:'승인',created:'2026-12-03'}];
+const comp=[{id:1,emp:4,date:'2026-10-16',memo:'과제 마감',status:'승인',by:'김팀장',appr:'2026-10-19'},{id:2,emp:4,date:'2026-11-06',memo:'',status:'승인',by:'김팀장',appr:'2026-11-09'},{id:3,emp:2,date:'2026-11-20',memo:'학회 준비',status:'승인',by:'김팀장',appr:'2026-11-23'},{id:4,emp:3,date:'2026-12-04',memo:'보고서 작성',status:'대기',by:'김팀장',appr:''}];
+const logs=[{t:'2026-12-09 09:12',who:'최지우',to:'최지우',what:'대체휴가 사용 신청',a:'-',b:'0.5일 (12/18)'}];
+const S={user:null,page:'',year:TODAY.slice(0,4),cal:{y:+TODAY.slice(0,4),m:+TODAY.slice(5,7)-1},cf:'',ct:'',sel:null,q:'',sort:'name',se:null,xl:{k:'0',e:'',y:TODAY.slice(0,4),t:''}};
+const E=id=>emps.find(e=>e.id==id),isA=()=>S.user.role=='admin';
+const L=(to,what,a,b)=>logs.unshift({t:TODAY+' '+new Date().toTimeString().slice(0,5),who:S.user.name,to:E(to).name,what,a,b});
+function bal(id,y){y=String(y);const e=E(id),rs=reqs.filter(r=>r.emp==id&&r.start.startsWith(y)),ok=rs.filter(r=>r.status=='승인');
+const g=e.g[y]??0,u=ok.filter(r=>r.type=='연차').reduce((a,r)=>a+r.deduct,0),ce=comp.filter(c=>c.emp==id&&c.date.startsWith(y)&&c.status=='승인').length*.5,cu=ok.filter(r=>r.type=='대체').reduce((a,r)=>a+r.days,0);
+return{g,u,r:g-u,ce,cu,cr:ce-cu,h:ok.filter(r=>r.type=='시차').reduce((a,r)=>a+r.hours,0),p:reqs.filter(r=>r.emp==id&&r.status=='대기').length}}
+const n1=x=>Math.round(x*10)/10;
+const bd=s=>`<span class="b ${s}">${s}</span>`;
+const tbl=(h,rows)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}" style="color:var(--mu)">내역이 없습니다.</td></tr>`}</table></div>`;
+const rng=r=>r.start==r.end?r.start:r.start+' ~ '+r.end;
+const amt=r=>r.type=='시차'?r.hours+'시간':r.days+'일';
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
+function go(p){S.page=p;R();scrollTo(0,0)}
+const MENU={staff:[['dash','메인 대시보드'],['leave','연차 신청'],['hour','시차 신청'],['comp','대체휴가 신청'],['my','나의 휴가 현황'],['cal','전체 휴가 달력'],['hist','나의 신청 내역'],['wmy','나의 근무시간 확인'],['wreq','근무시간 변경 신청'],['whist','근무시간 변경 내역'],['wcal','근무일정 달력']],
+admin:[['dash','관리자 대시보드'],['board','전체 직원 현황판'],['appr','휴가 승인 관리'],['compadm','대체휴가 발생 관리'],['cal','전체 휴가 달력'],['emps','직원 및 연차 관리'],['xl','엑셀 다운로드'],['log','변경 이력 관리'],['wappr','근무시간 변경 승인'],['wall','근무시간 변경 현황'],['wlog','근무시간 변경 이력']]};
+function login(){const e=E(S.pick);if(V('pw')!==e.pw){$('#er').textContent='비밀번호가 맞지 않습니다.';return}S.user=e;S.pick=null;S.page='dash';R()}
+function R0(){const a=$('#app');if(!ready){a.innerHTML='<div class="login"><div class="card">불러오는 중...</div></div>';return}if(!S.user&&S.pick){const e=E(S.pick);a.innerHTML=`<div class="login"><div class="card"><h2>${esc(e.name)}님</h2><p class="sub">비밀번호 4자리를 입력하세요.</p><label>비밀번호<input type="password" id="pw" inputmode="numeric" maxlength="4" autocomplete="off" onkeydown="if(event.key=='Enter')login()"></label><div class="err" id="er"></div><div class="row"><button class="btn" onclick="login()">로그인</button><button class="btn o" onclick="S.pick=null;R()">다른 사람 선택</button></div></div></div>`;$('#pw').focus();return}
+if(!S.user){a.innerHTML=`<div class="login"><div class="card"><h2>사내 휴가관리 시스템</h2><p class="sub">이름을 선택한 뒤 비밀번호 4자리를 입력하세요.</p>${emps.map(e=>`<button class="who" onclick="S.pick=${e.id};R()"><b>${e.name}</b><span style="color:var(--mu)">${e.role=='admin'?'팀장 · 관리자':'일반 직원'}</span></button>`).join('')}</div></div>`;return}
+const m=MENU[S.user.role];a.innerHTML=`<div class="app"><nav><h1>휴가관리 시스템</h1><div class="u">${S.user.name} (${isA()?'팀장·관리자':'직원'})</div>${m.map(([k,t])=>`<a class="${S.page==k?'on':''}" onclick="go('${k}')">${t}</a>`).join('')}<button class="lo" onclick="S.user=null;R()">로그아웃</button></nav><main>${P[S.page]()}</main></div>`}
+const kpi=(t,v,w)=>`<div class="k ${w?'w':''}"><small>${t}</small><b>${v}</b></div>`;
+const cards=id=>{const b=bal(id,TODAY.slice(0,4));return`<div class="grid">${kpi('연차 부여',b.g+'일')}${kpi('연차 사용',n1(b.u)+'일')}${kpi('연차 잔여',n1(b.r)+'일')}${kpi('대체휴가 발생',b.ce+'일')}${kpi('대체휴가 사용',b.cu+'일')}${kpi('대체휴가 잔여',b.cr+'일')}${kpi('승인 대기',b.p+'건',1)}</div>`};
+function mine(id,y){return reqs.filter(r=>r.emp==id&&(!y||r.start.startsWith(y))).sort((a,b)=>b.start.localeCompare(a.start))}
+function myTable(id,y,cancel){return tbl(['종류','기간','사용량','사유','신청일','상태','처리'],mine(id,y).map(r=>[r.type=='대체'?'대체휴가':r.type,rng(r),amt(r),esc(r.reason),r.created,bd(r.status)+(r.rej?` <small style="color:var(--er)">사유: ${esc(r.rej)}</small>`:''),cancel&&r.status=='대기'?`<button class="btn s d" onclick="cancelReq(${r.id})">신청 취소</button>`:'']))}
+function cancelReq(id,adm){const r=reqs.find(x=>x.id==id),b=r.status;r.status='취소';L(r.emp,(adm?'승인된 ':'')+r.type+' 신청 취소',b,'취소'+(adm?' (잔여 복구)':''));toast('취소되었습니다.');R()}
+function addReq(o){reqs.push({id:nid++,created:TODAY,status:'대기',...o});L(o.emp,(o.type=='대체'?'대체휴가':o.type)+' 신청',' -',rng(o)+' '+amt(o));}
+const P={
+dash(){const y=TODAY.slice(0,4);if(isA()){const pe=reqs.filter(r=>r.status=='대기'),pc=comp.filter(c=>c.status=='대기');const today=reqs.filter(r=>r.status=='승인'&&r.start<=TODAY&&r.end>=TODAY);
+return`<h2>관리자 대시보드</h2><p class="sub">${TODAY} 기준 · 승인 대기 건을 먼저 확인하세요.</p><div class="grid">${kpi('휴가 승인 대기',pe.length+'건',1)}${kpi('대체휴가 발생 대기',pc.length+'건',1)}${kpi('전체 직원',emps.length+'명')}${kpi('오늘 휴가자',today.length+'명')}${kpi('근무시간 변경 대기',wh.filter(r=>r.status=='대기').length+'건',1)}</div><div class="row" style="margin:12px 0"><button class="btn" onclick="go('appr')">휴가 승인 관리</button><button class="btn o" onclick="go('compadm')">대체휴가 발생 관리</button><button class="btn o" onclick="go('board')">전체 직원 현황판</button></div><h3>승인 대기 신청</h3>${tbl(['신청자','종류','기간','사용량'],pe.map(r=>[E(r.emp).name,r.type,rng(r),amt(r)]))}`}
+return`<h2>${S.user.name}님의 휴가 현황</h2><p class="sub">${y}년 기준</p>${cards(S.user.id)}<h3>근무시간</h3>${todayWork()}<h3>휴가 신청</h3><div class="row"><button class="btn" onclick="go('leave')">연차 신청</button><button class="btn" onclick="go('hour')">시차 신청</button><button class="btn" onclick="go('comp')">대체휴가 신청</button><button class="btn o" onclick="go('hist')">신청 내역 확인</button></div><h3>최근 신청</h3>${myTable(S.user.id,y).replace(/<tr>(<td>[^]*?<\/tr>)/g,'<tr>$1')}`},
+leave(){return`<h2>연차 신청</h2><p class="sub">주말과 공휴일은 사용 일수에서 자동 제외됩니다. 5시간 이상 쉬는 경우도 연차 하루로 신청합니다.</p><div class="card" style="max-width:520px"><div class="row"><label>시작일<input type="date" id="s" value="${TODAY}" oninput="calcL()"></label><label>종료일<input type="date" id="e" value="${TODAY}" oninput="calcL()"></label></div><div class="note" id="ld"></div><label>신청 사유<textarea id="r"></textarea></label><div class="err" id="er"></div><button class="btn" onclick="subL()">신청하기</button></div>`},
+hour(){return`<h2>시차 신청</h2><p class="sub">시차는 1~4시간까지 신청할 수 있습니다. 5시간 이상 쉬는 경우는 연차(하루 종일 휴가)로 신청해 주세요.</p><div class="card" style="max-width:520px"><div class="row"><label>날짜<input type="date" id="s" value="${TODAY}"></label><label>시작 시간<input type="time" id="t1" value="14:00" oninput="calcH()"></label><label>종료 시간<input type="time" id="t2" value="17:00" oninput="calcH()"></label></div><div class="note" id="ld"></div><label>신청 사유<textarea id="r"></textarea></label><div class="err" id="er"></div><button class="btn" onclick="subH()">신청하기</button></div>`},
+comp(){const y=TODAY.slice(0,4),b=bal(S.user.id,y);return`<h2>대체휴가</h2><p class="sub">금요일은 12시까지만 근무합니다. 오후 5시까지 풀근무했다면 팀장님께 신청하고, 승인되면 대체휴가 0.5일이 적립됩니다. 발생한 해의 12월 31일까지만 사용할 수 있습니다.</p>${`<div class="grid" style="max-width:520px">${kpi('발생',b.ce+'일')}${kpi('사용',b.cu+'일')}${kpi('잔여',b.cr+'일')}</div>`}<h3>1. 금요일 풀근무 대체휴가 신청</h3><div class="card" style="max-width:520px"><div class="row"><label>풀근무한 금요일<input type="date" id="ed" value="${TODAY}"></label><label>메모<input id="em" placeholder="근무 내용 (선택)"></label></div><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="ec" style="min-width:0;margin:0">오후 5시까지 근무했습니다</label><div class="err" id="er2"></div><button class="btn" onclick="subE()">발생 신청하기</button></div><h3>2. 대체휴가 사용 신청</h3><div class="card" style="max-width:520px"><div class="row"><label>사용 날짜<input type="date" id="s" value="${TODAY}"></label><label>사용 일수<select id="n"><option value="0.5">0.5일</option><option value="1">1일</option></select></label></div><label>신청 사유<textarea id="r"></textarea></label><div class="err" id="er"></div><button class="btn" onclick="subC()">신청하기</button></div>`},
+my(){const y=S.year;return`<h2>나의 휴가 현황</h2><p class="sub">연도를 바꿔 과거 사용 내역도 볼 수 있습니다.</p><label>연도<select onchange="S.year=this.value;R()">${YRS.map(v=>`<option ${v==y?'selected':''}>${v}</option>`).join('')}</select></label>${(()=>{const b=bal(S.user.id,y);return`<div class="grid">${kpi('연차 부여',b.g+'일')}${kpi('연차 사용',n1(b.u)+'일')}${kpi('연차 잔여',n1(b.r)+'일')}${kpi('대체휴가 발생',b.ce+'일')}${kpi('대체휴가 사용',b.cu+'일')}${kpi('대체휴가 잔여',b.cr+'일')}${kpi('시차 사용',b.h+'시간')}</div>`})()}<h3>${y}년 사용 내역</h3>${myTable(S.user.id,y)}<h3>대체휴가 발생 내역</h3>${tbl(['근무일','메모','상태','승인일'],comp.filter(c=>c.emp==S.user.id&&c.date.startsWith(y)).map(c=>[c.date,esc(c.memo),bd(c.status),c.appr||'-']))}`},
+hist(){return`<h2>나의 신청 내역</h2><p class="sub">승인 전(대기) 신청은 직접 취소할 수 있습니다.</p>${myTable(S.user.id,'',1)}`},
+cal(){const {y,m}=S.cal,first=new Date(y,m,1),last=new Date(y,m+1,0).getDate();let ok=reqs.filter(r=>r.status=='승인'&&(!S.cf||r.emp==S.cf)&&(!S.ct||r.type==S.ct));
+let h=['일','월','화','수','목','금','토'].map(d=>`<div class="h">${d}</div>`).join('');for(let i=0;i<first.getDay();i++)h+='<div class="x"></div>';
+for(let d=1;d<=last;d++){const s=y+'-'+p2(m+1)+'-'+p2(d),w=new Date(y,m,d).getDay(),it=ok.filter(r=>r.start<=s&&r.end>=s);h+=`<div class="d ${S.sel==s?'sel':''} ${HOL.includes(s)||w==0?'hol':''}" onclick="S.sel='${s}';R()"><b>${d}</b>${it.map(r=>`<span class="ch ${r.type}">${E(r.emp).name} ${r.type=='대체'?'대체':r.type}</span>`).join('')}</div>`}
+const det=S.sel?ok.filter(r=>r.start<=S.sel&&r.end>=S.sel):null;
+return`<h2>전체 휴가 달력</h2><p class="sub">승인된 휴가만 표시됩니다.${isA()?'':' 다른 직원의 상세 사유는 볼 수 없습니다.'}</p><div class="row" style="margin-bottom:10px"><button class="btn o s" onclick="mv(-1)">이전 달</button><b style="font-size:17px">${y}년 ${m+1}월</b><button class="btn o s" onclick="mv(1)">다음 달</button><label style="margin:0">직원<select onchange="S.cf=this.value;R()"><option value="">전체</option>${emps.map(e=>`<option value="${e.id}" ${S.cf==e.id?'selected':''}>${e.name}</option>`).join('')}</select></label><label style="margin:0">종류<select onchange="S.ct=this.value;R()">${[['','전체'],['연차','연차'],['시차','시차'],['대체','대체휴가']].map(([v,t])=>`<option value="${v}" ${S.ct==v?'selected':''}>${t}</option>`).join('')}</select></label></div><div class="cal">${h}</div>${det?`<h3>${S.sel} 휴가자</h3>${tbl(isA()?['직원','종류','사용량','사유']:['직원','종류'],det.map(r=>isA()?[E(r.emp).name,r.type,amt(r),esc(r.reason)]:[E(r.emp).name,r.type]))}`:''}`},
+appr(){const pe=reqs.filter(r=>r.status=='대기');return`<h2>휴가 승인 관리</h2><p class="sub">반려할 때는 사유를 입력하세요.</p>${pe.length?pe.map(r=>{const b=bal(r.emp,r.start.slice(0,4));return`<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><div><b>${E(r.emp).name}</b> · ${r.type=='대체'?'대체휴가':r.type} · ${rng(r)} · ${amt(r)}<div style="color:var(--mu);font-size:13px">사유: ${esc(r.reason)} · 신청일 ${r.created} · 잔여 연차 ${n1(b.r)}일 / 대체휴가 ${b.cr}일</div></div></div><div class="row" style="margin-top:10px"><label style="margin:0">반려 사유<input id="j${r.id}" placeholder="반려할 때만 입력"></label><button class="btn s" onclick="approve(${r.id})">승인</button><button class="btn s d" onclick="reject(${r.id})">반려</button></div></div>`}).join(''):'<div class="note">승인 대기 건이 없습니다.</div>'}<h3>처리 완료 내역</h3>${tbl(['신청자','종류','기간','사용량','상태','처리'],reqs.filter(r=>r.status!='대기').sort((a,b)=>b.start.localeCompare(a.start)).map(r=>[E(r.emp).name,r.type,rng(r),amt(r),bd(r.status),r.status=='승인'?`<button class="btn s o" onclick="cancelReq(${r.id},1)">승인 취소</button>`:'']))}`},
+compadm(){return`<h2>대체휴가 발생 관리</h2><p class="sub">직원이 신청한 금요일 풀근무 건은 아래 목록에서 승인하면 0.5일이 적립됩니다. 팀장이 직접 등록할 수도 있습니다.</p><div class="card" style="max-width:560px"><div class="row"><label>직원<select id="ce">${emps.map(e=>`<option value="${e.id}">${e.name}</option>`).join('')}</select></label><label>근무 날짜(금요일)<input type="date" id="cd" value="${TODAY}"></label></div><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="cc" style="min-width:0;margin:0">오후 5시까지 근무 확인</label><label>메모<input id="cm" style="width:100%"></label><div class="err" id="er"></div><button class="btn" onclick="regC()">등록하기</button></div><h3>발생 내역</h3>${tbl(['직원','근무 날짜','근무 시간','발생 일수','상태','승인일','등록·승인 담당','처리'],comp.map(c=>[E(c.emp).name,c.date,'~ 17:00','0.5일',bd(c.status),c.appr||'-',c.by,c.status=='대기'?`<button class="btn s" onclick="cApprove(${c.id},1)">승인</button> <button class="btn s d" onclick="cApprove(${c.id},0)">반려</button>`:'']))}`},
+board(){let rows=emps.map(e=>({e,b:bal(e.id,S.year)})).filter(x=>x.e.name.includes(S.q));const k={name:(a,b)=>a.e.name.localeCompare(b.e.name),r:(a,b)=>a.b.r-b.b.r,cr:(a,b)=>b.b.cr-a.b.cr,p:(a,b)=>b.b.p-a.b.p}[S.sort];rows.sort(k);
+return`<h2>전체 직원 휴가 현황판</h2><p class="sub">직원 이름을 눌러 상세 내역을 볼 수 있습니다.</p><div class="row"><label>연도<select onchange="S.year=this.value;R()">${YRS.map(v=>`<option ${v==S.year?'selected':''}>${v}</option>`).join('')}</select></label><label>직원 검색<input value="${esc(S.q)}" onchange="S.q=this.value;R()"></label><label>정렬<select onchange="S.sort=this.value;R()">${[['name','이름순'],['r','연차 잔여 적은순'],['cr','대체휴가 잔여 많은순'],['p','승인 대기 많은순']].map(([v,t])=>`<option value="${v}" ${S.sort==v?'selected':''}>${t}</option>`).join('')}</select></label></div>${tbl(['직원','연차 부여','연차 사용','연차 잔여','대체 발생','대체 사용','대체 잔여','승인 대기'],rows.map(({e,b})=>[`<a style="color:var(--nv2);cursor:pointer;font-weight:700" onclick="S.se=${e.id};R()">${e.name}</a>`,b.g,n1(b.u),n1(b.r),b.ce,b.cu,b.cr,b.p]))}${S.se?`<h3>${E(S.se).name} 상세 내역 (${S.year}년)</h3>${myTable(S.se,S.year)}`:''}`},
+emps(){return`<h2>직원 및 연차 관리</h2><p class="sub">직원 이름과 연도별 연차 부여 일수를 직접 수정하고, 새 직원을 추가할 수 있습니다. 변경하면 이력에 자동 기록됩니다.</p><label>연도<select onchange="S.year=this.value;R()">${YRS.map(v=>`<option ${v==S.year?'selected':''}>${v}</option>`).join('')}</select></label>${tbl(['직원','권한','비밀번호(4자리)','부여 일수','연차 사용','연차 잔여','저장'],emps.map(e=>{const b=bal(e.id,S.year);return[`<input id="n${e.id}" value="${esc(e.name)}" style="width:110px;padding:4px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--sf)">`,e.role=='admin'?'팀장·관리자':'일반 직원',`<input id="w${e.id}" value="${e.pw}" maxlength="4" inputmode="numeric" style="width:70px;padding:4px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--sf)">`,`<input type="number" step="0.5" min="0" id="g${e.id}" value="${b.g}" style="width:80px;padding:4px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--sf)">`,n1(b.u),n1(b.r),`<button class="btn s" onclick="saveG(${e.id})">저장</button>`]}))}<h3>새 직원 추가</h3><div class="card"><div class="row"><label style="margin:0">이름<input id="nn"></label><label style="margin:0">${TODAY.slice(0,4)}년 연차 부여 일수<input type="number" id="ng" step="0.5" min="0" value="15"></label><label style="margin:0">비밀번호(4자리)<input id="np" maxlength="4" inputmode="numeric" value="0000"></label><button class="btn" onclick="addEmp()">직원 추가</button></div></div><div class="note" style="margin-top:12px">연차는 해당 연도 12월 31일에 소멸하며 다음 해로 이월되지 않습니다.</div>`},
+xl(){const x=S.xl,ids=x.e?[+x.e]:emps.map(e=>e.id);let h,r;
+if(x.k=='0'||x.k=='4'){h=['직원','연차 부여','연차 사용','연차 잔여','대체 발생','대체 사용','대체 잔여'];r=ids.map(i=>{const b=bal(i,x.y);return[E(i).name,b.g,n1(b.u),n1(b.r),b.ce,b.cu,b.cr]})}
+else if(x.k=='3'){h=['직원','근무일','발생일수','상태','승인일'];r=comp.filter(c=>ids.includes(c.emp)&&c.date.startsWith(x.y)).map(c=>[E(c.emp).name,c.date,.5,c.status,c.appr||'-'])}
+else{h=['직원','종류','기간','사용량','상태'];r=reqs.filter(q=>ids.includes(q.emp)&&q.start.startsWith(x.y)&&(!x.t||q.type==x.t)&&(x.k!='1'||q.status=='승인')).map(q=>[E(q.emp).name,q.type,rng(q),amt(q),q.status])}
+const sel=(k,o)=>`<select onchange="S.xl.${k}=this.value;R()">${o.map(([v,t])=>`<option value="${v}" ${x[k]==v?'selected':''}>${t}</option>`).join('')}</select>`;
+return`<h2>엑셀 다운로드</h2><p class="sub">조건을 고르면 아래에 내려받을 표를 미리 볼 수 있습니다.</p><div class="row"><label>항목${sel('k',[['0','전체 직원 연차 현황'],['1','직원별 연차 사용 내역'],['2','월별 휴가 신청 및 승인 내역'],['3','대체휴가 발생 및 사용 내역'],['4','잔여 연차 및 대체휴가 현황']])}</label><label>직원${sel('e',[['','전체 직원'],...emps.map(e=>[e.id,e.name])])}</label><label>연도${sel('y',YRS.map(y=>[y,y]))}</label><label>종류${sel('t',[['','전체'],['연차','연차'],['시차','시차'],['대체','대체휴가']])}</label><button class="btn" onclick="toast('프로토타입에서는 미리보기만 제공합니다. 실제 서비스에서 .xlsx로 내려받습니다.')">엑셀 파일 다운로드</button></div><h3>미리보기</h3>${tbl(h,r)}`},
+log(){return`<h2>변경 이력 관리</h2><p class="sub">관리자만 조회할 수 있습니다. 최신순으로 표시됩니다.</p>${tbl(['변경 일시','변경한 사람','대상 직원','변경 내용','변경 전','변경 후'],logs.map(l=>[l.t,l.who,l.to,l.what,esc(l.a),esc(l.b)]))}`}};
+
+const base=ds=>{const d=D(ds),w=d.getDay();if(!w||w==6||HOL.includes(ds))return null;const sh=[1,2,7,8].includes(d.getMonth()+1);return{in:sh?'10:00':'08:30',out:w==5?'12:00':'17:00',lunch:w==5?'':'12:00~13:00'}};
+const sched=(u,ds)=>{const b=base(ds);if(!b)return null;const r=wh.filter(x=>x.emp==u&&x.status=='승인'&&x.start<=ds&&x.end>=ds).pop();return r?{in:r.in,out:r.out,lunch:r.lunch,ch:r}:b};
+const fmt=s=>s?s.in+'~'+s.out+(s.lunch?' (점심 '+s.lunch+')':''):'휴무',fmtR=r=>r.in+'~'+r.out+(r.lunch?' (점심 '+r.lunch+')':'');
+const wl=(a,b)=>{const r=[];for(let d=D(a);d<=D(b);d.setDate(d.getDate()+1)){const f=F(d);if(base(f))r.push(f)}return r};
+const oldTxt=(s,e)=>[...new Set(wl(s,e).map(f=>fmt(base(f))))].join(' / ');
+const oldNote=(s,e)=>{if(!s||e<s)return'기간을 선택하세요.';const d=wl(s,e);return d.length?`기존 근무시간: <b>${oldTxt(s,e)}</b> · 적용 근무일 ${d.length}일 (주말·공휴일 제외)`:'선택한 기간에 근무일이 없습니다.'};
+const todayWork=()=>{const s=sched(S.user.id,TODAY),up=wh.filter(x=>x.emp==S.user.id&&x.status=='승인'&&x.end>=TODAY);return`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))"><div class="k"><small>오늘(${TODAY}) 근무시간</small><b style="font-size:19px">${fmt(s)}</b>${s&&s.ch?' <span class="b 승인">변경 적용</span>':''}</div><div class="k w"><small>승인된 변경 일정</small><b style="font-size:16px">${up.length?up.map(x=>rng(x)+' '+x.in+'~'+x.out).join('<br>'):'없음'}</b></div></div>`};
+function WL(r,res,who){logs.unshift({k:'w',t:TODAY+' '+new Date().toTimeString().slice(0,5),who,to:E(r.emp).name,ap:r.by||'',d:rng(r),what:'근무시간 변경 '+res,a:r.old,b:fmtR(r),res})}
+const WH=['신청 날짜','변경 희망 날짜','기존 근무시간','변경 희망 근무시간','승인 상태','승인자','승인일','반려 사유'];
+const wrow=r=>[r.created,rng(r),esc(r.old),esc(fmtR(r)),bd(r.status),r.by||'-',r.appr||'-',esc(r.rej||'-')];
+Object.assign(P,{
+wmy(){const u=S.user.id,wk=[],d=D(TODAY);d.setDate(d.getDate()-((d.getDay()+6)%7));for(let i=0;i<5;i++){wk.push(F(d));d.setDate(d.getDate()+1)}
+return`<h2>나의 근무시간 확인</h2><p class="sub">${TODAY} 기준 · 기본 근무시간은 월에 따라 자동 적용되고, 승인된 변경만 반영됩니다.</p>${todayWork()}<h3>이번 주 근무시간</h3>${tbl(['날짜','요일','근무시간','구분'],wk.map(f=>{const c=sched(u,f);return[f,'월화수목금'[D(f).getDay()-1],fmt(c),c&&c.ch?'<span class="b 승인">변경 적용</span>':'기본']}))}<h3>기본 근무시간 기준</h3>${tbl(['구분','월~목','금'],[['일반 근무월 (3~6월, 9~12월)','08:30~17:00 (점심 12:00~13:00)','08:30~12:00'],['단축근무월 (1·2·7·8월)','10:00~17:00 (점심 12:00~13:00)','10:00~12:00']])}<div class="note">기본 출퇴근은 08:30~17:30이지만 학교의 30분 조기퇴근 운영에 따라 실제 퇴근은 17:00입니다.</div>`},
+wreq(){return`<h2>근무시간 변경 신청</h2><p class="sub">변경은 팀장님 승인 후에만 적용되며, 승인 전과 반려 시에는 기존 근무시간이 유지됩니다. 여러 날짜는 기간으로 신청하세요.</p><div class="card" style="max-width:560px"><div class="row"><label>신청자<input value="${esc(S.user.name)}" readonly></label><label>신청일<input value="${TODAY}" readonly></label></div><div class="row"><label>변경 시작일<input type="date" id="s" value="${TODAY}" oninput="calcW()"></label><label>변경 종료일<input type="date" id="e" value="${TODAY}" oninput="calcW()"></label></div><div class="note" id="wo2">${oldNote(TODAY,TODAY)}</div><div class="row"><label>변경 희망 출근<input type="time" id="wi" value="08:30"></label><label>변경 희망 퇴근<input type="time" id="wo" value="17:00"></label></div><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="wl" style="min-width:0;margin:0">점심시간 적용 (필요시)</label><div class="row"><label>점심 시작<input type="time" id="l1" value="12:00"></label><label>점심 종료<input type="time" id="l2" value="13:00"></label></div><label>변경 사유<textarea id="r"></textarea></label><div class="err" id="er"></div><button class="btn" onclick="subW()">신청하기</button></div>`},
+whist(){return`<h2>근무시간 변경 신청 내역</h2><p class="sub">승인 전(대기) 신청은 직접 취소할 수 있습니다.</p>${tbl([...WH,'처리'],wh.filter(r=>r.emp==S.user.id).sort((a,b)=>b.start.localeCompare(a.start)).map(r=>[...wrow(r),r.status=='대기'?`<button class="btn s d" onclick="cancelW(${r.id})">신청 취소</button>`:'']))}`},
+wcal(){const {y,m}=S.cal,u=S.user.id,n=new Date(y,m+1,0).getDate();let h=['일','월','화','수','목','금','토'].map(d=>`<div class="h">${d}</div>`).join('');for(let i=0;i<new Date(y,m,1).getDay();i++)h+='<div class="x"></div>';
+for(let d=1;d<=n;d++){const f=y+'-'+p2(m+1)+'-'+p2(d),w=new Date(y,m,d).getDay(),c=sched(u,f),lv=reqs.some(r=>r.emp==u&&r.status=='승인'&&r.type!='시차'&&r.start<=f&&r.end>=f);h+=`<div class="${HOL.includes(f)||!w?'hol':''}"><b>${d}</b>${lv?'<span class="ch 대체">휴가</span>':''}${c?`<span class="ch ${c.ch?'시차':'연차'}">${c.in}~${c.out}${c.ch?' 변경':''}</span>`:''}</div>`}
+return`<h2>근무일정 달력</h2><p class="sub">본인의 근무시간입니다. 주황색은 승인된 변경 일정입니다.</p><div class="row" style="margin-bottom:10px"><button class="btn o s" onclick="mv(-1)">이전 달</button><b style="font-size:17px">${y}년 ${m+1}월</b><button class="btn o s" onclick="mv(1)">다음 달</button></div><div class="cal">${h}</div>`},
+wappr(){const p=wh.filter(r=>r.status=='대기');return`<h2>근무시간 변경 승인 관리</h2><p class="sub">승인한 경우에만 해당 날짜의 근무시간이 바뀝니다. 반려할 때는 사유를 입력하세요.</p>${p.length?p.map(r=>`<div class="card" style="margin-bottom:10px"><b>${esc(E(r.emp).name)}</b> · ${rng(r)}<div style="color:var(--mu);font-size:13px">기존 ${esc(r.old)} → 변경 희망 <b>${esc(fmtR(r))}</b><br>사유: ${esc(r.reason)} · 신청일 ${r.created}</div><div class="row" style="margin-top:10px"><label style="margin:0">반려 사유<input id="j${r.id}"></label><button class="btn s" onclick="apW(${r.id})">승인</button><button class="btn s d" onclick="rjW(${r.id})">반려</button></div></div>`).join(''):'<div class="note">승인 대기 건이 없습니다.</div>'}<h3>승인된 변경</h3>${tbl(['신청자','변경 날짜','변경 근무시간','승인일','처리'],wh.filter(r=>r.status=='승인').map(r=>[E(r.emp).name,rng(r),esc(fmtR(r)),r.appr,`<button class="btn s o" onclick="cancelW(${r.id},1)">승인 취소</button>`]))}`},
+wall(){const rs=wh.filter(r=>(!S.wf||r.emp==S.wf)&&(!S.ws||r.status==S.ws)).sort((a,b)=>b.created.localeCompare(a.created));return`<h2>전체 직원 근무시간 변경 현황</h2><div class="row" style="margin:12px 0"><label style="margin:0">직원<select onchange="S.wf=this.value;R()"><option value="">전체</option>${emps.map(e=>`<option value="${e.id}" ${S.wf==e.id?'selected':''}>${esc(e.name)}</option>`).join('')}</select></label><label style="margin:0">상태<select onchange="S.ws=this.value;R()">${['','대기','승인','반려','취소'].map(v=>`<option value="${v}" ${S.ws==v?'selected':''}>${v||'전체'}</option>`).join('')}</select></label></div>${tbl(['신청자',...WH],rs.map(r=>[esc(E(r.emp).name),...wrow(r)]))}`},
+wlog(){return`<h2>근무시간 변경 이력</h2><p class="sub">신청, 승인, 반려, 취소 내역이 자동 기록됩니다.</p>${tbl(['변경 일시','신청자','승인자','변경 대상 날짜','변경 전','변경 후','처리 결과'],logs.filter(l=>l.k=='w').map(l=>[l.t,esc(l.to),esc(l.ap||'-'),l.d,esc(l.a),esc(l.b),l.res]))}`}});
+function calcW(){$('#wo2').innerHTML=oldNote(V('s'),V('e'))}
+function subW(){const s=V('s'),e=V('e')||s,i=V('wi'),o=V('wo'),lc=$('#wl').checked,l1=V('l1'),l2=V('l2'),er=$('#er');
+if(!s||e<s)return er.textContent='기간을 올바르게 선택하세요.';if(s<TODAY)return er.textContent='지난 날짜는 신청할 수 없습니다.';if(!wl(s,e).length)return er.textContent='선택한 기간에 근무일이 없습니다.';
+if(!i||!o||o<=i)return er.textContent='출근·퇴근 시간을 올바르게 입력하세요.';if(lc&&(!l1||!l2||l2<=l1||l1<i||l2>o))return er.textContent='점심시간을 출퇴근 시간 안에서 올바르게 입력하세요.';
+if(!V('r').trim())return er.textContent='변경 사유를 입력하세요.';if(wh.some(x=>x.emp==S.user.id&&['대기','승인'].includes(x.status)&&x.start<=e&&x.end>=s))return er.textContent='같은 기간에 이미 신청된 변경이 있습니다.';
+const r={id:nid++,emp:S.user.id,start:s,end:e,in:i,out:o,lunch:lc?l1+'~'+l2:'',reason:V('r').trim(),status:'대기',created:TODAY,old:oldTxt(s,e)};wh.push(r);WL(r,'신청',S.user.name);toast('근무시간 변경 신청이 접수되었습니다.');go('whist')}
+function cancelW(id,adm){const r=wh.find(x=>x.id==id);r.status='취소';WL(r,adm?'승인 후 취소 (기존 근무시간 복구)':'신청 취소',S.user.name);toast('취소되었습니다.');R()}
+function apW(id){const r=wh.find(x=>x.id==id);r.status='승인';r.by=S.user.name;r.appr=TODAY;WL(r,'승인',S.user.name);toast('승인되었습니다. 해당 날짜에 변경 근무시간이 적용됩니다.');R()}
+function rjW(id){const r=wh.find(x=>x.id==id),j=V('j'+id).trim();if(!j)return toast('반려 사유를 입력하세요.');r.status='반려';r.rej=j;r.by=S.user.name;r.appr=TODAY;WL(r,'반려: '+j,S.user.name);toast('반려되었습니다.');R()}
+function calcL(){const s=V('s'),e=V('e'),d=$('#ld');if(!s||!e||e<s){d.textContent='종료일은 시작일 이후여야 합니다.';return}d.innerHTML=`사용 일수: <b>${wd(s,e)}일</b> (주말·공휴일 제외)`}
+function subL(){const s=V('s'),e=V('e'),n=wd(s,e),b=bal(S.user.id,s.slice(0,4)),er=$('#er');
+if(!s||!e||e<s)return er.textContent='기간을 올바르게 선택하세요.';if(!n)return er.textContent='선택한 기간에 근무일이 없습니다.';if(!V('r').trim())return er.textContent='신청 사유를 입력하세요.';
+if(n>b.r)return er.textContent=`잔여 연차(${n1(b.r)}일)를 초과할 수 없습니다.`;
+if(reqs.some(r=>r.emp==S.user.id&&['대기','승인'].includes(r.status)&&r.type!='시차'&&r.start<=e&&r.end>=s))return er.textContent='이미 신청된 날짜와 겹칩니다.';
+addReq({emp:S.user.id,type:'연차',start:s,end:e,days:n,deduct:null,reason:V('r').trim()});toast('연차 신청이 접수되었습니다.');go('hist')}
+function calcH(){const h=hrs(),d=$('#ld');d.innerHTML=h>=5?'5시간 이상은 시차가 아니라 연차(하루 종일 휴가)로 신청합니다. <a style="color:var(--nv2);cursor:pointer" onclick="go(\'leave\')">연차 신청으로 이동</a>':h<1?'최소 1시간부터 신청할 수 있습니다.':`사용 시간: <b>${h}시간</b>`}
+const hrs=()=>{const a=V('t1').split(':'),b=V('t2').split(':');return n1((b[0]*60+ +b[1]-a[0]*60- +a[1])/60)};
+function subH(){const h=hrs(),er=$('#er');if(!V('s'))return er.textContent='날짜를 선택하세요.';if(h>=5)return er.textContent='5시간 이상은 연차 신청으로 진행해 주세요.';if(!(h>=1))return er.textContent='시차는 최소 1시간 이상이어야 합니다.';if(!V('r').trim())return er.textContent='신청 사유를 입력하세요.';
+addReq({emp:S.user.id,type:'시차',start:V('s'),end:V('s'),days:0,hours:h,t1:V('t1'),t2:V('t2'),reason:V('r').trim()});toast('시차 신청이 접수되었습니다.');go('hist')}
+function subC(){const s=V('s'),n=+V('n'),b=bal(S.user.id,s.slice(0,4)),er=$('#er');if(!s)return er.textContent='날짜를 선택하세요.';
+const pend=reqs.filter(r=>r.emp==S.user.id&&r.type=='대체'&&r.status=='대기'&&r.start.startsWith(s.slice(0,4))).reduce((a,r)=>a+r.days,0);
+if(n>b.cr-pend)return er.textContent=`보유 대체휴가(${s.slice(0,4)}년 발생분 잔여 ${b.cr}일, 신청 중 ${pend}일)를 초과할 수 없습니다.`;if(!V('r').trim())return er.textContent='신청 사유를 입력하세요.';
+if(reqs.some(r=>r.emp==S.user.id&&['대기','승인'].includes(r.status)&&r.type!='시차'&&r.start==s))return er.textContent='이미 신청된 날짜입니다.';
+addReq({emp:S.user.id,type:'대체',start:s,end:s,days:n,reason:V('r').trim()});toast('대체휴가 신청이 접수되었습니다.');go('hist')}
+function approve(id){const r=reqs.find(x=>x.id==id),b=bal(r.emp,r.start.slice(0,4));
+if(r.type=='연차'){let d=r.days;if(d>b.r)return toast('잔여 연차가 부족합니다.');r.deduct=d}
+if(r.type=='대체'&&r.days>b.cr)return toast('보유 대체휴가가 부족합니다.');
+r.status='승인';L(r.emp,r.type+' 승인','대기','승인'+(r.type=='연차'?` (차감 ${r.deduct}일)`:''));toast('승인되었습니다.');R()}
+function reject(id){const r=reqs.find(x=>x.id==id),j=V('j'+id).trim();if(!j)return toast('반려 사유를 입력하세요.');r.status='반려';r.rej=j;L(r.emp,r.type+' 반려','대기','반려: '+j);toast('반려되었습니다.');R()}
+function subE(){const d=V('ed'),er=$('#er2');if(!d)return er.textContent='근무한 날짜를 선택하세요.';if(D(d).getDay()!=5)return er.textContent='금요일 근무만 신청할 수 있습니다.';if(!$('#ec').checked)return er.textContent='오후 5시까지 근무했는지 확인해 주세요.';
+if(comp.some(c=>c.emp==S.user.id&&c.date==d&&c.status!='반려'))return er.textContent='이미 신청된 날짜입니다.';
+comp.push({id:nid++,emp:S.user.id,date:d,memo:V('em'),status:'대기',by:S.user.name,appr:''});L(S.user.id,'대체휴가 발생 신청','-',d+' 풀근무 (0.5일)');toast('신청되었습니다. 팀장님 승인 후 0.5일이 적립됩니다.');go('my')}
+function regC(){const e=+V('ce'),d=V('cd'),er=$('#er');if(!d)return er.textContent='근무 날짜를 입력하세요.';if(D(d).getDay()!=5)return er.textContent='금요일만 등록할 수 있습니다.';if(!$('#cc').checked)return er.textContent='오후 5시까지 근무했는지 확인해 주세요.';
+if(comp.some(c=>c.emp==e&&c.date==d&&c.status!='반려'))return er.textContent='같은 직원의 같은 날짜에는 중복 등록할 수 없습니다.';
+comp.push({id:nid++,emp:e,date:d,memo:V('cm'),status:'대기',by:S.user.name,appr:''});L(e,'대체휴가 근무 내역 등록','-',d+' 근무');toast('등록되었습니다. 승인하면 0.5일이 적립됩니다.');R()}
+function cApprove(id,ok){const c=comp.find(x=>x.id==id);c.status=ok?'승인':'반려';c.by=S.user.name;c.appr=TODAY;L(c.emp,ok?'대체휴가 발생 승인':'대체휴가 발생 반려','대기',ok?'승인 (+0.5일)':'반려');toast(ok?'승인되어 0.5일이 적립되었습니다.':'반려되었습니다.');R()}
+function saveG(id){const e=E(id),v=+V('g'+id),o=e.g[S.year]??0,nm=V('n'+id).trim(),pw=V('w'+id).trim();if(!nm)return toast('이름을 입력하세요.');if(!/^\d{4}$/.test(pw))return toast('비밀번호는 숫자 4자리로 입력하세요.');if(!(v>=0))return toast('올바른 일수를 입력하세요.');if(v==o&&nm==e.name&&pw==e.pw)return toast('변경된 내용이 없습니다.');
+if(nm!=e.name){L(id,'직원 이름 변경',e.name,nm);e.name=nm}
+if(pw!=e.pw){e.pw=pw;L(id,'비밀번호 변경','****','****')}if(v!=o){e.g[S.year]=v;L(id,S.year+'년 연차 부여 일수 변경',o+'일',v+'일')}toast('저장되었습니다.');R()}
+function addEmp(){const nm=V('nn').trim(),v=+V('ng');if(!nm)return toast('이름을 입력하세요.');if(emps.some(e=>e.name==nm))return toast('같은 이름의 직원이 이미 있습니다.');if(!(v>=0))return toast('올바른 일수를 입력하세요.');const pw=V('np').trim();if(!/^\d{4}$/.test(pw))return toast('비밀번호는 숫자 4자리로 입력하세요.');const e={id:nid++,name:nm,role:'staff',pw,g:{[TODAY.slice(0,4)]:v}};emps.push(e);L(e.id,'직원 계정 추가','-',nm+' (연차 '+v+'일)');toast(nm+' 직원이 추가되었습니다.');R()}
+function mv(n){const c=S.cal;c.m+=n;if(c.m<0){c.m=11;c.y--}if(c.m>11){c.m=0;c.y++}S.sel=null;R()}
+R();
+</script>
+<script type="module">
+import {firebaseConfig} from './firebase-config.js';
+const a=document.getElementById('app');
+if(!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith('여기')){a.innerHTML='<div class="login"><div class="card"><h2>설정이 필요합니다</h2><p class="sub">firebase-config.js 파일에 Firebase 설정값을 붙여넣어 주세요.</p></div></div>'}
+else{
+const {initializeApp}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+const {getFirestore,doc,onSnapshot,setDoc}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+const ref=doc(getFirestore(initializeApp(firebaseConfig)),'leave','state');
+window.__save=s=>setDoc(ref,{json:s}).catch(e=>toast('저장 실패: '+e.message));
+onSnapshot(ref,sn=>{
+if(!sn.exists()){if(sn.metadata.fromCache)return;const c=JSON.stringify({emps:[{id:1,name:'팀장',role:'admin',pw:'1234',g:{[TODAY.slice(0,4)]:15}}],reqs:[],comp:[],logs:[],nid:100});apply(c);window.__save(c);return}
+const s=sn.data().json;if(s!==last)apply(s)},
+e=>{a.innerHTML='<div class="login"><div class="card"><h2>연결 오류</h2><p class="sub">'+String(e.message).replace(/</g,'&lt;')+'</p></div></div>'});
+}
+</script>
+</body>
+</html>
